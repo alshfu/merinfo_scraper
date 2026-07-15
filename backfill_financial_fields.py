@@ -9,7 +9,9 @@ periodnyckel i `financials` (t.ex. "2024-06"), vilket Mongo inte kan
 filtrera/sortera på direkt.
 
 Idempotent — kan köras om senare (t.ex. efter ny scraping) utan att skada något,
-den skriver bara om samma tre fält baserat på senaste tillgängliga period.
+den skriver bara om samma tre fält baserat på bästa tillgängliga period (se
+dashboard_app.queries.latest_financials — föredrar senaste perioden med
+faktisk omsättning framför en nyare period som råkar visa 0).
 
 Kör:
     .venv/bin/python backfill_financial_fields.py --dry-run   # se vad som skulle hända
@@ -23,15 +25,15 @@ import streamlit as st
 from pymongo import MongoClient, UpdateOne
 
 from dashboard_app.formatting import parse_sv_number
+from dashboard_app.queries import latest_financials
 
 BATCH_SIZE = 500
 
 
 def latest_financial_fields(financials):
-    if not financials:
+    period, fin = latest_financials(financials)
+    if period is None:
         return None
-    period = sorted(financials.keys())[-1]
-    fin = financials[period]
     return {
         "latest_period": period,
         "latest_revenue": parse_sv_number(fin.get("Omsättning")),

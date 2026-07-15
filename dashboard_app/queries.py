@@ -155,11 +155,21 @@ def export_query_rows(query, sort_field, sort_dir, limit=EXPORT_LIMIT):
 
 
 def latest_financials(financials):
-    """Senaste periodens ekonomi -> (period, dict)."""
+    """Bästa periodens ekonomi -> (period, dict).
+
+    Föredrar den senaste perioden med faktisk omsättning (>0) framför en
+    nyare period som råkar visa 0 — annars ser bolag med reell historisk
+    omsättning ut att sakna intäkt bara för att senaste bokslutet var
+    svagt/vilande, vilket gjorde omsättningsfiltret missvisande.
+    """
     if not financials:
         return None, {}
-    period = sorted(financials.keys())[-1]
-    return period, financials[period]
+    periods_newest_first = sorted(financials.keys(), reverse=True)
+    for period in periods_newest_first:
+        if parse_sv_number(financials[period].get("Omsättning")):
+            return period, financials[period]
+    latest = periods_newest_first[0]
+    return latest, financials[latest]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
