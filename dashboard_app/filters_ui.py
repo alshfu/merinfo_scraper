@@ -32,7 +32,8 @@ def sidebar_filters():
     st.sidebar.markdown("**🏭 Bransch**")
     industry_labels = st.sidebar.multiselect(
         "Bransch", list(industry_map.keys()),
-        label_visibility="collapsed", key="f_industry")
+        label_visibility="collapsed", key="f_industry",
+        placeholder="Välj bransch …")
     industry = [industry_map[lbl] for lbl in industry_labels]
 
     sni = st.sidebar.text_input("SNI-kod", key="f_sni", placeholder="t.ex. 45320")
@@ -63,10 +64,14 @@ def sidebar_filters():
     visited_orgs = get_visited_orgs() if visited_mode else []
 
     with st.sidebar.expander("Fler filter", expanded=False):
-        county = st.multiselect("Län", opts["county"], key="f_county")
-        municipality = st.multiselect("Kommun", opts["municipality"], key="f_municipality")
-        form = st.multiselect("Bolagsform", opts["company_form"], key="f_form")
-        status = st.multiselect("Bolagsstatus", opts["status"], key="f_status")
+        county = st.multiselect("Län", opts["county"], key="f_county",
+                                 placeholder="Välj län …")
+        municipality = st.multiselect("Kommun", opts["municipality"], key="f_municipality",
+                                       placeholder="Välj kommun …")
+        form = st.multiselect("Bolagsform", opts["company_form"], key="f_form",
+                              placeholder="Välj bolagsform …")
+        status = st.multiselect("Bolagsstatus", opts["status"], key="f_status",
+                                 placeholder="Välj status …")
 
         c1, c2 = st.columns(2)
         f_skatt_filter = c1.radio("F-skatt", ["Alla", "Ja", "Nej"], key="f_fskatt")
@@ -111,7 +116,8 @@ def sidebar_filters():
                        "`backfill_financial_fields.py` körts en gång.")
 
         st.markdown("**🎯 Lead / CRM**")
-        lead_status = st.multiselect("Lead-status", LEAD_STATUSES, key="f_leadstatus")
+        lead_status = st.multiselect("Lead-status", LEAD_STATUSES, key="f_leadstatus",
+                                     placeholder="Välj lead-status …")
         user = st.session_state.get("auth_user") or {}
         assigned_only = False
         if user.get("_id"):

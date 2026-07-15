@@ -20,12 +20,12 @@ from dashboard_app.queries import get_lead, latest_financials, save_notes, set_v
 
 
 def render_overview(doc):
-    st.markdown(f"### {doc.get('name', '(namnlöst)')}")
+    st.markdown(f"### {doc.get('name') or '(namnlöst)'}")
     cols = st.columns([1, 1, 1, 1])
-    cols[0].metric("Org.nummer", doc.get("org_number", "–"))
-    cols[1].metric("Bolagsform", doc.get("company_form", "–"))
-    cols[2].metric("Län", doc.get("county", "–"))
-    cols[3].metric("Kommun", doc.get("municipality", "–"))
+    cols[0].metric("Org.nummer", doc.get("org_number") or "–")
+    cols[1].metric("Bolagsform", doc.get("company_form") or "–")
+    cols[2].metric("Län", doc.get("county") or "–")
+    cols[3].metric("Kommun", doc.get("municipality") or "–")
 
     c1, c2 = st.columns(2)
     with c1:
@@ -109,7 +109,7 @@ def render_board(doc):
     st.caption(f"{len(members)} personer")
     for m in members:
         pd_ = m.get("personal_data") or {}
-        header = f"👤 {m.get('name', '—')}"
+        header = f"👤 {m.get('name') or '(namnlös)'}"
         if m.get("roles"):
             header += f"  ·  {m['roles']}"
         if m.get("age"):
@@ -270,7 +270,7 @@ def render_detail(org_number):
                 st.cache_data.clear()
                 st.rerun()
 
-    st.markdown(f"## {doc.get('name', '(namnlöst)')}")
+    st.markdown(f"## {doc.get('name') or '(namnlöst)'}")
     header_badges = []
     if visited:
         header_badges.append(visited_label(

@@ -60,7 +60,7 @@ def render_list(query, sort_field, sort_dir):
             c1, c2, c3 = st.columns([3, 1.4, 1])
             with c1:
                 st.markdown(
-                    f"**{r.get('name', '—')}** {phone_icon}&nbsp;&nbsp;{badge}",
+                    f"**{r.get('name') or '(namnlöst)'}** {phone_icon}&nbsp;&nbsp;{badge}",
                     unsafe_allow_html=True,
                 )
                 st.caption(

@@ -44,7 +44,7 @@ def render_ringlista(query, sort_field, sort_dir):
             c1, c2 = st.columns([4, 1])
             with c1:
                 badge = list_badges(info_map.get(r["org_number"]))
-                st.markdown(f"**{r.get('name', '—')}** {badge}",
+                st.markdown(f"**{r.get('name') or '(namnlöst)'}** {badge}",
                             unsafe_allow_html=True)
                 st.caption(f"{r.get('org_number', '')} · "
                            f"{clean_industry(r.get('industry')) or '–'}")
