@@ -1,10 +1,22 @@
-"""Databasanslutning och cachade uppslag mot MongoDB."""
+"""Databasanslutning och cachade uppslag mot MongoDB.
+
+Databasnamnen kan skrivas över med miljövariabler (MERINFO_COMPANIES_DB /
+MERINFO_CRM_DB) — används av testerna för att peka mot en separat testdatabas
+(t.ex. merinfo_db_test / crm_db_test) i samma kluster, så att AppTest/Selenium-
+körningar aldrig skriver i produktionsdatan. Produktionen (VPS) sätter inga
+sådana miljövariabler och använder därför alltid merinfo_db/crm_db som förut.
+"""
+
+import os
 
 import certifi
 import streamlit as st
 from pymongo import MongoClient
 
 from dashboard_app.formatting import clean_industry
+
+COMPANIES_DB = os.environ.get("MERINFO_COMPANIES_DB", "merinfo_db")
+CRM_DB = os.environ.get("MERINFO_CRM_DB", "crm_db")
 
 
 @st.cache_resource
@@ -16,15 +28,15 @@ def get_client():
 
 
 def companies_col():
-    return get_client()["merinfo_db"]["companies"]
+    return get_client()[COMPANIES_DB]["companies"]
 
 
 def leads_col():
-    return get_client()["crm_db"]["leads"]
+    return get_client()[CRM_DB]["leads"]
 
 
 def users_col():
-    return get_client()["crm_db"]["users"]
+    return get_client()[CRM_DB]["users"]
 
 
 @st.cache_data(ttl=300)

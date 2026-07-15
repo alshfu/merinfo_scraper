@@ -20,10 +20,9 @@ Kör:
 
 import argparse
 
-import certifi
-import streamlit as st
-from pymongo import MongoClient, UpdateOne
+from pymongo import UpdateOne
 
+from dashboard_app.db import companies_col
 from dashboard_app.formatting import parse_sv_number
 from dashboard_app.queries import latest_financials
 
@@ -42,9 +41,7 @@ def latest_financial_fields(financials):
 
 
 def main(dry_run):
-    uri = st.secrets["MONGO_URI"]
-    client = MongoClient(uri, tlsCAFile=certifi.where())
-    col = client["merinfo_db"]["companies"]
+    col = companies_col()
 
     total = col.count_documents({})
     print(f"{'DRY RUN — ' if dry_run else ''}Bearbetar {total} företag …")
@@ -71,7 +68,6 @@ def main(dry_run):
 
     print(f"\n{'Skulle uppdaterat' if dry_run else 'Uppdaterade'} {updated} företag "
           f"({skipped} saknar finansiell data och hoppades över).")
-    client.close()
 
 
 if __name__ == "__main__":
