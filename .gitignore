@@ -11,3 +11,22 @@ __pycache__/
 
 # Data (stora filer)
 *.jsonl
+
+# --- backup baseline ---
+node_modules/
+build/
+dist/
+venv/
+.DS_Store
+.gradle/
+.dart_tool/
+.pio/
+target/
+Pods/
+DerivedData/
+.next/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
